@@ -146,7 +146,8 @@ body.previewing .backbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap
   /* ---------- print sheet ---------- */
   // Positions in contract-image pixels (924 x 1308), converted to mm.
   var KX=210/924, KY=297/1308, H=24;
-  var DY=34; // shift all text down ~1.5 lines (a line is ~23px)
+  var DY=57;   // main fields: 1 line (23px) lower than before (was 34)
+  var DYO=-35; // observations: 3 lines (69px) higher than before (was 34)
   var FIELDS=[
     {id:'date',   x1:95,  x2:810, y:90},
     {id:'no',     x1:95,  x2:810, y:113},
@@ -162,10 +163,10 @@ body.previewing .backbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap
   var OBS=[{x1:185,x2:845,y:1078},{x1:68,x2:845,y:1101},{x1:68,x2:845,y:1126}];
   var PT_BASE=12,PT_MIN=5,sheet=$('#sheet');
 
-  function box(cls,x1,x2,y){
+  function box(cls,x1,x2,y,dy){
     var d=document.createElement('div');d.className=cls;
     d.style.left=(x1*KX)+'mm';d.style.width=((x2-x1)*KX)+'mm';
-    d.style.top=((y+DY+5-H)*KY)+'mm';d.style.height=(H*KY)+'mm';
+    d.style.top=((y+dy+5-H)*KY)+'mm';d.style.height=(H*KY)+'mm';
     d.style.lineHeight=(H*KY)+'mm';
     return d;
   }
@@ -191,7 +192,7 @@ body.previewing .backbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap
     FIELDS.forEach(function(f){
       var val=$('#'+f.id).value.replace(/\s+/g,' ').trim();
       if(!val)return;
-      var d=box('v',f.x1,f.x2,f.y);d.textContent=val;sheet.appendChild(d);
+      var d=box('v',f.x1,f.x2,f.y,DY);d.textContent=val;sheet.appendChild(d);
       var pt=PT_BASE;d.style.fontSize=pt+'pt';
       while(d.scrollWidth>d.clientWidth+0.5&&pt>PT_MIN){pt-=.25;d.style.fontSize=pt+'pt'}
     });
@@ -200,7 +201,7 @@ body.previewing .backbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap
       var pt=PT_BASE,res=wrapObs(ov,pt);
       while(!res.ok&&pt>PT_MIN){pt-=.25;res=wrapObs(ov,pt)}
       res.lines.forEach(function(line,i){
-        var o=OBS[i],d=box('v',o.x1,o.x2,o.y);d.textContent=line;d.style.fontSize=pt+'pt';sheet.appendChild(d);
+        var o=OBS[i],d=box('v',o.x1,o.x2,o.y,DYO);d.textContent=line;d.style.fontSize=pt+'pt';sheet.appendChild(d);
       });
     }
   }
