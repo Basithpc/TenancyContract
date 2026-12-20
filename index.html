@@ -1,111 +1,103 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tenancy contract filler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 @page{size:A4;margin:0}
 :root{
-  --bg1:#e3f7ea;--bg2:#c9efd8;--fg:#06301c;--muted:#3f6b54;--accent:#16a34a;--accent-d:#0d7a37;
-  --glass:rgba(255,255,255,.62);--glass2:rgba(236,252,242,.5);--edge:rgba(255,255,255,.9);--shadow:rgba(22,163,74,.22);
-  --field:rgba(255,255,255,.75);--blob:rgba(74,222,128,.35);
+  --bg1:#f6f6f7;--bg2:#ececee;--fg:#0a0a0a;--muted:#666;--accent:#0a0a0a;--accent-d:#333;
+  --glass:rgba(255,255,255,.65);--glass2:rgba(255,255,255,.35);--edge:rgba(0,0,0,.12);--shadow:rgba(0,0,0,.08);
+  --field:rgba(255,255,255,.75);--blob:rgba(0,0,0,.03);--glow:rgba(255,255,255,.9);--line:rgba(0,0,0,.045);
+  --hover-bg:#0a0a0a;--hover-fg:#fff;color-scheme:light;
   --ar:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,serif;
-  --font:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --font:"Poppins","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg1:#0a1f15;--bg2:#0f2e1e;--fg:#dff7e8;--muted:#8fbfa3;--accent:#22c55e;--accent-d:#4ade80;
-  --glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.04);--edge:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.45);
-  --field:rgba(0,0,0,.28);--blob:rgba(34,197,94,.22);color-scheme:dark}}
+  --bg1:#050505;--bg2:#0e0e10;--fg:#f5f5f5;--muted:#a3a3a3;--accent:#fff;--accent-d:#d4d4d4;
+  --glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.03);--edge:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.5);
+  --field:rgba(255,255,255,.05);--blob:rgba(255,255,255,.03);--glow:rgba(255,255,255,.14);--line:rgba(255,255,255,.04);
+  --hover-bg:#fff;--hover-fg:#0a0a0a;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg1:#0a1f15;--bg2:#0f2e1e;--fg:#dff7e8;--muted:#8fbfa3;--accent:#22c55e;--accent-d:#4ade80;
-  --glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.04);--edge:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.45);
-  --field:rgba(0,0,0,.28);--blob:rgba(34,197,94,.22);color-scheme:dark}
+  --bg1:#050505;--bg2:#0e0e10;--fg:#f5f5f5;--muted:#a3a3a3;--accent:#fff;--accent-d:#d4d4d4;
+  --glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.03);--edge:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.5);
+  --field:rgba(255,255,255,.05);--blob:rgba(255,255,255,.03);--glow:rgba(255,255,255,.14);--line:rgba(255,255,255,.04);
+  --hover-bg:#fff;--hover-fg:#0a0a0a;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--fg);font-family:var(--font);
+body{background:radial-gradient(ellipse 85% 52% at 50% -12%,var(--glow),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg1));background-attachment:fixed;color:var(--fg);font-family:var(--font);
   padding:28px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));min-height:100vh;position:relative;overflow-x:hidden}
-.blob{position:fixed;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--blob),transparent 70%);border:1.5px solid var(--edge);pointer-events:none;z-index:0;animation:drift 18s ease-in-out infinite alternate}
-.b1{width:420px;height:420px;top:-140px;left:-120px}.b2{width:340px;height:340px;bottom:-110px;right:-90px;animation-delay:-6s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(90deg,transparent 0 79px,var(--line) 79px 80px);
+  -webkit-mask-image:linear-gradient(to top,#000,transparent 72%);mask-image:linear-gradient(to top,#000,transparent 72%)}
+.blob{position:fixed;border-radius:50%;background:var(--blob);border:1px solid var(--edge);pointer-events:none;z-index:0;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;top:-160px;left:-140px}.b2{width:340px;height:340px;bottom:-130px;right:-110px;animation-delay:-6s}
 @keyframes drift{to{transform:translate(30px,24px) scale(1.06)}}
 main{position:relative;z-index:1;max-width:760px;margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-h1{margin:0;font-weight:800;letter-spacing:-.02em;font-size:clamp(22px,5vw,30px);line-height:1.15}
-h1 span{display:block;font-family:var(--ar);font-size:.85em;color:var(--accent-d);margin-top:2px}
-.toggle{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--edge);background:var(--glass);color:var(--fg);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+h1{margin:0;font-weight:600;letter-spacing:-.02em;font-size:clamp(22px,5vw,30px);line-height:1.15}
+h1 span{display:block;font-family:var(--ar);font-size:.85em;color:var(--muted);margin-top:2px}
+.toggle{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:var(--fg);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s,color .2s}
+.toggle:hover{background:var(--hover-bg);color:var(--hover-fg)}
 .toggle svg{width:20px;height:20px;transition:transform .5s}.toggle:hover svg{transform:rotate(180deg)}
 .sun{display:block}.moon{display:none}
 :root[data-theme="dark"] .sun{display:none}:root[data-theme="dark"] .moon{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sun{display:none}:root:not([data-theme="light"]) .moon{display:block}}
-.panel{background:linear-gradient(145deg,var(--glass),var(--glass2));border:1.5px solid var(--edge);border-radius:34px;padding:20px;box-shadow:0 14px 40px var(--shadow),inset 0 2px 0 var(--edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;gap:14px}
+.panel{background:linear-gradient(145deg,var(--glass),var(--glass2));border:1px solid var(--edge);border-radius:24px;padding:20px;box-shadow:0 14px 40px var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;gap:14px}
 .row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
 @media (max-width:520px){.row{grid-template-columns:1fr}}
 .field{min-width:0}
-.lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;font-weight:800;letter-spacing:.02em;margin-bottom:6px;color:var(--accent-d)}
-.lab .ar{font-family:var(--ar);font-size:15px;font-weight:700}
-.in{width:100%;display:block;border:1.5px solid var(--edge);background:var(--field);color:var(--fg);border-radius:14px;padding:0 14px;height:46px;font:inherit;font-size:17px;font-weight:700;outline:none;transition:border-color .2s,box-shadow .2s}
-.in:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;color:var(--muted)}
+.lab .ar{font-family:var(--ar);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;border:1px solid var(--edge);border-radius:999px;padding:1px 9px;color:var(--fg)}
+.in{width:100%;display:block;border:1px solid var(--edge);background:var(--field);color:var(--fg);border-radius:14px;padding:0 14px;height:46px;font:inherit;font-size:17px;font-weight:500;outline:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.in:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
 textarea.in{resize:none;padding:6px 14px;overflow:hidden;font-size:17px;line-height:36px;height:calc(36px*3 + 12px)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-button.btn{font:inherit;font-weight:800;font-size:14px;border-radius:999px;padding:12px 22px;cursor:pointer;border:1.5px solid var(--edge);background:var(--glass);color:var(--fg)}
-button.primary{background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff;border-color:transparent;box-shadow:0 8px 20px var(--shadow)}
-button.primary:hover{filter:brightness(1.08)}
+button.btn{font:inherit;font-weight:500;font-size:14px;border-radius:999px;padding:12px 22px;cursor:pointer;border:1px solid var(--edge);background:var(--glass);color:var(--fg)}
+button.btn:hover{background:var(--hover-bg);color:var(--hover-fg)}
+button.primary{background:var(--fg);color:var(--bg1);border-color:transparent;box-shadow:0 8px 20px var(--shadow)}
+button.primary:hover{background:var(--hover-bg);color:var(--hover-fg);filter:none}
 .note{font-size:12px;color:var(--muted);margin:2px 2px 0;line-height:1.5}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--bg1);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:5}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--bg1);padding:10px 18px;border-radius:999px;font-weight:500;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-
-/* ---- All-in-one style additions ---- */
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
 .ico{flex:none;width:60px;height:60px;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 8px 12px var(--shadow))}
 @keyframes float{50%{transform:translateY(-5px)}}
-.clock{text-align:center;margin:0 0 20px}
-.greet{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.time{display:inline-flex;align-items:baseline;gap:6px;font-size:clamp(54px,15vw,92px);font-weight:800;letter-spacing:-.05em;line-height:1.05;
-  background:linear-gradient(100deg,var(--accent-d),var(--accent),#86efac,var(--accent-d));background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
-@keyframes shimmer{to{background-position:220% 0}}
-.time .sec{font-size:.32em;letter-spacing:0;opacity:.85}
-.time .colon{animation:blink 1s steps(2,start) infinite}
-@keyframes blink{50%{opacity:.25}}
-.dates{font-size:14px;font-weight:700;margin-top:2px}
-.dates .hij{display:block;font-family:var(--ar);color:var(--accent-d);font-size:15px;margin-top:2px}
-.prog{max-width:340px;margin:12px auto 0}
-.bar{height:6px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),#86efac);box-shadow:0 0 12px var(--accent);transition:width 1s}
-.prog small{display:block;margin-top:6px;font-size:11px;font-weight:700;color:var(--muted)}
 .panel>*{animation:pop .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-.in{border-radius:18px;background:linear-gradient(145deg,var(--field),var(--glass2))}
+.in{border-radius:14px;background:linear-gradient(145deg,var(--field),var(--glass2))}
 .in:hover{transform:translateY(-1px);box-shadow:0 8px 18px var(--shadow)}
-button.btn{display:inline-flex;align-items:center;gap:10px;transition:transform .2s,box-shadow .2s,background .2s}
+button.btn{display:inline-flex;align-items:center;gap:10px;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
 button.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px var(--shadow)}
-.arr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.28);border:1.5px solid rgba(255,255,255,.6);font-size:14px;line-height:1;transition:background .2s}
-.arr b{display:block;font-weight:800;transition:transform .25s}
-button.primary:hover .arr{background:rgba(255,255,255,.5)}
+.arr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(127,127,127,.25);border:1px solid var(--edge);font-size:14px;line-height:1;transition:background .2s}
+.arr b{display:block;font-weight:500;transition:transform .25s}
 button.primary:hover .arr b{transform:translateX(3px)}
-
 
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
 @media (max-width:620px){.tiles{grid-template-columns:repeat(2,1fr)}}
-.tile{position:relative;height:170px;padding:14px;border-radius:34px;border:1.5px solid var(--edge);cursor:pointer;font:inherit;color:var(--fg);text-align:left;
+.tile{position:relative;height:170px;padding:14px;border-radius:24px;border:1px solid var(--edge);cursor:pointer;font:inherit;color:var(--fg);text-align:left;
   display:grid;grid-template-rows:1fr auto;justify-items:center;
-  background:linear-gradient(145deg,var(--glass),var(--glass2));box-shadow:0 12px 30px var(--shadow),inset 0 2px 0 var(--edge);
+  background:linear-gradient(145deg,var(--glass),var(--glass2));box-shadow:0 12px 30px var(--shadow);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;
   transition:transform .18s ease-out,box-shadow .2s;will-change:transform}
 .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;
-  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 55%)}
-.tile:hover{box-shadow:0 20px 44px var(--shadow),inset 0 2px 0 var(--edge)}
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 55%)}
+.tile:hover{box-shadow:0 20px 44px var(--shadow)}
 .tile:hover::after{opacity:1}
-.ti{width:70px;height:70px;align-self:center;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 6px 10px var(--shadow))}
+.ti{width:70px;height:70px;align-self:center;animation:float 5s ease-in-out infinite;filter:grayscale(1) drop-shadow(0 6px 10px var(--shadow))}
 .tile:nth-child(2) .ti{animation-delay:-1.2s}.tile:nth-child(3) .ti{animation-delay:-2.4s}.tile:nth-child(4) .ti{animation-delay:-3.6s}
 .bot{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;width:100%}
-.tl{font-weight:800;font-size:15px;letter-spacing:-.01em;line-height:1.15}
-.arr2{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1.5px solid var(--edge);color:var(--accent-d);transition:background .2s,color .2s}
-.arr2 b{display:block;font-weight:800;transition:transform .25s}
-.tile:hover .arr2{background:var(--accent);color:#fff}
+.tl{font-weight:500;font-size:15px;letter-spacing:-.01em;line-height:1.15}
+.arr2{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--edge);color:var(--fg);transition:background .2s,color .2s}
+.arr2 b{display:block;font-weight:500;transition:transform .25s}
+.tile:hover .arr2{background:var(--hover-bg);color:var(--hover-fg)}
 .tile:hover .arr2 b{transform:translateX(3px)}
 
 /* Print sheet: text only, placed on a blank A4 page at the contract's field positions */
@@ -114,27 +106,32 @@ button.primary:hover .arr b{transform:translateX(3px)}
 .sheet,.sheet .v{color:#000!important;-webkit-text-fill-color:#000!important}
 body.previewing .app{display:none}
 body.previewing .blob{display:none}
-body.previewing{background:#7c8580;padding:16px 0 70px}
+body.previewing::before{display:none}
+body.previewing{background:#555;padding:16px 0 70px}
 body.previewing .sheet{position:relative;left:auto;margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .backbar{display:none}
-body.previewing .backbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:10px;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(10,31,21,.92);z-index:9}
+body.previewing .backbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:10px;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(10,10,10,.92);z-index:9}
+.backbar .btn{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+.backbar .btn:hover{background:#fff;color:#0a0a0a}
+.backbar .btn.primary{background:#fff;color:#0a0a0a}
 @media print{
   :root{color-scheme:light!important}
   html,body{background:#fff!important;color:#000!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+  body::before{display:none!important}
   .app,.blob,.toast,.backbar{display:none!important}
   .sheet,body.previewing .sheet{display:block!important;position:relative!important;left:0!important;top:0!important;margin:0!important;zoom:1!important;box-shadow:none!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="doc" viewBox="0 0 64 64"><rect x="6" y="10" width="46" height="48" rx="12" fill="#22c55e"/><path d="M16 6h22l12 12v32a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#fff"/><path d="M38 6l12 12H42a4 4 0 0 1-4-4z" fill="#bbf7d0"/><path d="M18 28h24M18 35h24M18 42h14" stroke="#86efac" stroke-width="3" stroke-linecap="round"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="doc" viewBox="0 0 64 64"><rect x="6" y="10" width="46" height="48" rx="12" fill="#3a3a3a"/><path d="M16 6h22l12 12v32a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#fff"/><path d="M38 6l12 12H42a4 4 0 0 1-4-4z" fill="#d4d4d4"/><path d="M18 28h24M18 35h24M18 42h14" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round"/></symbol></svg>
 <div class="blob b1"></div><div class="blob b2"></div>
 
 <div class="app">
 <main>
   <header>
     <div class="brand">
-      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient></defs><rect x="6" y="10" width="46" height="48" rx="12" fill="url(#gg)"/><path d="M16 6h22l12 12v32a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#fff"/><path d="M38 6l12 12H42a4 4 0 0 1-4-4z" fill="#bbf7d0"/><path d="M18 28h24M18 35h24M18 42h14" stroke="#86efac" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="48" r="11" fill="url(#gg)" stroke="#fff" stroke-width="2.5"/><path d="M42.5 48l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4d4d4"/><stop offset="1" stop-color="#3a3a3a"/></linearGradient></defs><rect x="6" y="10" width="46" height="48" rx="12" fill="url(#gg)"/><path d="M16 6h22l12 12v32a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#fff"/><path d="M38 6l12 12H42a4 4 0 0 1-4-4z" fill="#d4d4d4"/><path d="M18 28h24M18 35h24M18 42h14" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="48" r="11" fill="#0a0a0a" stroke="#fff" stroke-width="2.5"/><path d="M42.5 48l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h1>Tenancy contract<span dir="rtl" lang="ar">وثيقة إيجار</span></h1>
     </div>
     <button class="toggle" id="theme" type="button" aria-label="Toggle theme">
@@ -142,8 +139,6 @@ body.previewing .backbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
   </header>
-
-  
 
   <form class="panel" id="form" autocomplete="off">
     <div class="row">
@@ -161,7 +156,7 @@ body.previewing .backbar{display:flex;position:fixed;left:0;right:0;bottom:0;gap
     <div class="field"><div class="lab"><span>Rent</span><span class="ar" dir="rtl">حق الإيجار</span></div><input class="in fit" id="rent" dir="auto"></div>
     <div class="field"><div class="lab"><span>Terms of Payment</span><span class="ar" dir="rtl">اقساط الدفع</span></div><input class="in fit" id="terms" dir="auto"></div>
     <div class="field"><div class="lab"><span>Observations</span><span class="ar" dir="rtl">الملاحظات</span></div><textarea class="in" id="obs" dir="auto" rows="3"></textarea></div>
-    <div class="tiles"><button type="button" class="tile" id="pdf"><svg class="ti" viewBox="0 0 64 64" aria-hidden="true"><use href="#doc"/><circle cx="48" cy="48" r="11" fill="#16a34a" stroke="#fff" stroke-width="2.5"/><path d="M48 41v13M42.5 49l5.5 5.5 5.5-5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bot"><span class="tl">Export PDF</span><span class="arr2"><b>→</b></span></span></button><button type="button" class="tile" id="preview"><svg class="ti" viewBox="0 0 64 64" aria-hidden="true"><use href="#doc"/><circle cx="48" cy="48" r="11" fill="#16a34a" stroke="#fff" stroke-width="2.5"/><path d="M40 48s3.5-6 8-6 8 6 8 6-3.5 6-8 6-8-6-8-6z" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="48" cy="48" r="2.2" fill="#fff"/></svg><span class="bot"><span class="tl">Preview page</span><span class="arr2"><b>→</b></span></span></button><button type="button" class="tile" id="copy"><svg class="ti" viewBox="0 0 64 64" aria-hidden="true"><use href="#doc"/><circle cx="48" cy="48" r="11" fill="#16a34a" stroke="#fff" stroke-width="2.5"/><rect x="42" y="42" width="8" height="9" rx="2" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M46 54h6a2 2 0 0 0 2-2v-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><span class="bot"><span class="tl">Copy all text</span><span class="arr2"><b>→</b></span></span></button><button type="button" class="tile" id="clear"><svg class="ti" viewBox="0 0 64 64" aria-hidden="true"><use href="#doc"/><circle cx="48" cy="48" r="11" fill="#16a34a" stroke="#fff" stroke-width="2.5"/><path d="M43 43l10 10M53 43L43 53" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="bot"><span class="tl">Clear</span><span class="arr2"><b>→</b></span></span></button></div>
+    <div class="tiles"><button type="button" class="tile" id="pdf"><svg class="ti" viewBox="0 0 64 64" aria-hidden="true"><use href="#doc"/><circle cx="48" cy="48" r="11" fill="#0a0a0a" stroke="#fff" stroke-width="2.5"/><path d="M48 41v13M42.5 49l5.5 5.5 5.5-5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bot"><span class="tl">Export PDF</span><span class="arr2"><b>→</b></span></span></button><button type="button" class="tile" id="preview"><svg class="ti" viewBox="0 0 64 64" aria-hidden="true"><use href="#doc"/><circle cx="48" cy="48" r="11" fill="#0a0a0a" stroke="#fff" stroke-width="2.5"/><path d="M40 48s3.5-6 8-6 8 6 8 6-3.5 6-8 6-8-6-8-6z" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="48" cy="48" r="2.2" fill="#fff"/></svg><span class="bot"><span class="tl">Preview page</span><span class="arr2"><b>→</b></span></span></button><button type="button" class="tile" id="copy"><svg class="ti" viewBox="0 0 64 64" aria-hidden="true"><use href="#doc"/><circle cx="48" cy="48" r="11" fill="#0a0a0a" stroke="#fff" stroke-width="2.5"/><rect x="42" y="42" width="8" height="9" rx="2" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M46 54h6a2 2 0 0 0 2-2v-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><span class="bot"><span class="tl">Copy all text</span><span class="arr2"><b>→</b></span></span></button><button type="button" class="tile" id="clear"><svg class="ti" viewBox="0 0 64 64" aria-hidden="true"><use href="#doc"/><circle cx="48" cy="48" r="11" fill="#0a0a0a" stroke="#fff" stroke-width="2.5"/><path d="M43 43l10 10M53 43L43 53" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span class="bot"><span class="tl">Clear</span><span class="arr2"><b>→</b></span></span></button></div>
     <p class="note">Export PDF opens the print dialog. Choose "Save as PDF", paper A4, margins None, scale 100%. The PDF is a blank page with only your text, placed at the same positions as on the contract.</p>
   </form>
 </main>
